@@ -171,7 +171,7 @@ async def lab(directory):
     hass.config_entries._entries[panel.entry_id] = panel
     hass.http = SimpleNamespace(async_register_static_paths=AsyncMock())
     await async_setup_component(hass, alarm, {})
-    mock = SimpleNamespace(version="0.2.0b1")
+    mock = SimpleNamespace(version="1.0.0")
     with patch.object(pa, "async_get_integration", AsyncMock(return_value=mock)):
         assert await pa.async_setup(hass, {})
     hass.config.components.add(pa.DOMAIN)

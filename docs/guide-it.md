@@ -6,7 +6,7 @@
 
 Scegli due entità allarme dello stesso registratore nell’integrazione ufficiale UniFi Protect. Ciascuna deve riportare `armed_away` quando il relativo profilo è attivo. **Disinserito** riguarda soltanto i due profili scelti.
 
-Puoi usare la card anche senza tablet. Se usi Kiosk, abbina HA 0.2.0b1 al plugin 0.4.0-beta.1. Entrambi leggono il formato 3.
+Puoi usare la card anche senza tablet. Se usi Kiosk, abbina HA 1.0.0 al plugin 1.0.0. Entrambi leggono il formato 3.
 
 1. Assegna fino a 32 contatti e rilevatori di movimento a Night, Away o entrambi, seguendo le regole di Protect. Ogni nuova proposta parte da **Solo visualizzazione**.
 2. Lascia vuota la zona per usare l’area HA dell’entità o del dispositivo. Per raggruppare più sensori, scrivi lo stesso nome di zona. I contatti nascosti nella panoramica restano inclusi nelle verifiche.

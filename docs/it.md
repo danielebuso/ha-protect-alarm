@@ -16,7 +16,7 @@
 </p>
 <!-- ha-marketplace:exclude-end -->
 
-**Beta** · Inserisci Night o Away, controlla i sensori e disinserisci con il PIN dalla stessa card. Puoi usarla anche senza Kiosk.
+Inserisci Night o Away, controlla i sensori e disinserisci con il PIN dalla stessa card. Puoi usarla anche senza Kiosk.
 
 <p align="center">
   <img src="media/sensors-it.png" width="30%" alt="Sensori per zona con Night inserito">
@@ -36,9 +36,11 @@ Al rientro tocca **Disinserisci** e digita il PIN. Il codice vale solo per quest
 
 Servono Home Assistant 2026.12.3 o successivo e due profili di allarme dello stesso registratore nell’integrazione ufficiale UniFi Protect.
 
-1. Scarica `ha-protect-alarm-<versione>.zip` dalle [release](https://github.com/danielebuso/ha-protect-alarm/releases). Estrai lo ZIP nella cartella di configurazione e riavvia Home Assistant.
+1. [Apri Protect Alarm nel Marketplace](https://my.home-assistant.io/redirect/marketplace_repository/?owner=danielebuso&repository=ha-protect-alarm&category=integration), aggiungilo come **Integrazione**, installalo e riavvia Home Assistant. Puoi anche incollare `https://github.com/danielebuso/ha-protect-alarm` in **Impostazioni → Marketplace → Aggiungi dal collegamento**.
 2. In **Impostazioni → Dispositivi e servizi → Aggiungi integrazione** scegli **Protect Alarm**. Seleziona i profili Night e Away e imposta un PIN di 4–8 cifre. Per la prima verifica lascia i comandi disattivati.
 3. Controlla i sensori proposti e il numero di contatti per ciascun profilo. Home Assistant crea un unico pannello per i due profili scelti. Gli altri profili del registratore continuano a funzionare in modo indipendente.
+
+**Installazione manuale** · Scarica `ha-protect-alarm-<versione>.zip` dalle [release](https://github.com/danielebuso/ha-protect-alarm/releases), estrailo nella cartella di configurazione e riavvia Home Assistant.
 
 ## Sensori e zone
 

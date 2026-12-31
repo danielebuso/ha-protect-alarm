@@ -24,7 +24,7 @@ Set `CHROMIUM` to reuse an installed browser. The browser test is offline. For d
 | Check both ZIPs against the source | `python dev/package.py --verify` |
 | Test the manual ZIP and measure Python coverage | `npm run build && npm run coverage` |
 
-The manifest stays at `0.0.0`. Set `PROTECT_ALARM_VERSION=0.2.0b1` before running a command to test a specific build. The files in `dist` are the manual ZIP, `protect_alarm.zip` for HACS and, after a full check, `coverage.svg`. Coverage includes Python branches. The minimum is 80%.
+The manifest stays at `0.0.0`. Set `PROTECT_ALARM_VERSION=1.0.0` before running a command to test a specific build. The files in `dist` are the manual ZIP, `protect_alarm.zip` for HACS and, after a full check, `coverage.svg`. Coverage includes Python branches. The minimum is 80%.
 
 ## Add a language
 
@@ -38,14 +38,14 @@ Edit the English setup labels in `strings.json`. Run `python dev/languages.py` t
 
 **Build and test** runs for branches, pull requests and manual checks. It calls **Build and validate** to run Ruff, Prettier, release tests, Chromium, HA tests and a test of the actual ZIP. The workflow also runs hassfest and, for public repositories, the HACS validation action. No catalog submission is made.
 
-Use **Release** from `main`. Keep **Dry run** on for a preview. With no reachable release tags, select **current** and **beta** for `0.2.0b1`. Subsequent runs can continue that beta, move to an RC or finalize it. Use patch, minor or major to start a new series after a stable release.
+Use **Release** from `main`. Keep **Dry run** on for a preview. With no reachable release tags, select **current** and **stable** for `1.0.0`. After a stable release, select patch, minor or major to start a new series. Use current to continue a prerelease or finalize it.
 
 When explicitly run with dry run off, the workflow checks that the tested commit is still at the tip of `main`, pushes its annotated tag and creates a **draft** with the verified files. A numeric tag push on a commit reachable from `main` also starts the draft workflow. A matching `docs/releases/<version>.md` supplies the notes when present. Review the title, notes and files before publishing.
 
-The optional local alternative is `npm run release:preview -- current --preRelease=beta` from a clean, synchronized main checkout. To inspect just the candidate without fetching, tagging or pushing, use the same release-it command as CI.
+The optional local alternative is `npm run release:preview -- current` from a clean, synchronized main checkout. To inspect just the candidate without fetching, tagging or pushing, use the same release-it command as CI.
 
 ```sh
-npm run --silent release -- current --preRelease=beta --release-version --no-git --no-hooks
+npm run --silent release -- current --release-version --no-git --no-hooks
 ```
 
 ## Shared panel data

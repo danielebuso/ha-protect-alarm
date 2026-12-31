@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       increment:
-        description: Version increment (current continues or finalizes a pre-release)
+        description: Version increment (current for the first release or an existing prerelease)
         type: choice
         required: true
         default: current
@@ -12,7 +12,7 @@ on:
         description: Release channel
         type: choice
         required: true
-        default: beta
+        default: stable
         options: [stable, beta, rc]
       dry_run:
         description: Dry run (test both ZIPs without pushing or creating a draft)

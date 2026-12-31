@@ -16,7 +16,7 @@
 </p>
 <!-- ha-marketplace:exclude-end -->
 
-**Beta** · Arm Night or Away, check sensors and disarm with a PIN from one dashboard card. Kiosk is optional.
+Arm Night or Away, check sensors and disarm with a PIN from one dashboard card. Kiosk is optional.
 
 <p align="center">
   <img src="docs/media/sensors-en.png" width="30%" alt="Sensors by area with Night armed">
@@ -36,9 +36,11 @@ When you get home, tap **Disarm** and enter your PIN. The PIN applies only to th
 
 You need Home Assistant 2026.12.3 or later and two alarm profiles from the same recorder in the official UniFi Protect integration.
 
-1. Download `ha-protect-alarm-<version>.zip` from [Releases](https://github.com/danielebuso/ha-protect-alarm/releases). Extract it into your configuration directory and restart Home Assistant.
+1. [Open Protect Alarm in the Marketplace](https://my.home-assistant.io/redirect/marketplace_repository/?owner=danielebuso&repository=ha-protect-alarm&category=integration), add it as an **Integration**, install it and restart Home Assistant. You can also paste `https://github.com/danielebuso/ha-protect-alarm` into **Settings → Marketplace → Add from link**.
 2. Go to **Settings → Devices & services → Add integration → Protect Alarm**. Choose the Night and Away profiles and set a 4–8 digit PIN. Leave commands off for the first check.
 3. Review the suggested sensors and the contact count for each profile. Home Assistant creates one panel for the two profiles you selected. Other profiles on the recorder keep working independently.
+
+**Manual installation** · Download `ha-protect-alarm-<version>.zip` from [Releases](https://github.com/danielebuso/ha-protect-alarm/releases), extract it into your configuration directory and restart Home Assistant.
 
 ## Set up the sensors
 

@@ -89,10 +89,11 @@ function releaseRepository(t, version) {
   return { git, manifest, release, candidate };
 }
 
-test("first beta comes from a clean repository with no release tags", (t) => {
+test("first stable release comes from a clean repository with no release tags", (t) => {
   const { git, candidate } = releaseRepository(t);
-  assert.equal(candidate("current", "--preRelease=beta"), "0.2.0b1");
-  assert.throws(() => candidate("current"));
+  assert.equal(candidate("current"), "1.0.0");
+  assert.throws(() => candidate("current", "--preRelease=beta"));
+  assert.throws(() => candidate("patch"));
   assert.equal(git("tag"), "");
   assert.equal(git("status", "--porcelain"), "");
 });

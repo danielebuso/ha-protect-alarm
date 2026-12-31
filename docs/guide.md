@@ -6,7 +6,7 @@
 
 Use the official UniFi Protect integration. Choose two separate alarm panels on the same recorder. Each source should report `armed_away` when that profile is active. The shared panel reports only the two profiles you chose. A disarmed panel says nothing about other profiles.
 
-You can use the phone card on its own. If you also use Kiosk, pair HA 0.2.0b1 with plugin 0.4.0-beta.1. Both use panel data version 3.
+You can use the phone card on its own. If you also use Kiosk, pair HA 1.0.0 with plugin 1.0.0. Both use panel data version 3.
 
 ## Configure sensors
 

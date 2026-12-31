@@ -22,11 +22,10 @@ export function nextVersion(current, increment, stage) {
   const latest = asSemver(current);
   if (stage && !["beta", "rc"].includes(stage))
     throw new Error("Use beta or rc");
-  // The first public build follows the private 0.2.0 beta. No seed tag is needed.
   if (current === "0.0.0") {
-    if (increment !== "current" || stage !== "beta")
-      throw new Error("Start with current --preRelease=beta");
-    return "0.2.0b1";
+    if (increment !== "current" || stage)
+      throw new Error("Start with current on the stable channel");
+    return "1.0.0";
   }
   if (increment === "current") {
     if (!semver.prerelease(latest))
@@ -85,8 +84,7 @@ export default class ProtectAlarmRelease extends Plugin {
   }
 
   getIncrementedVersion({ latestVersion }) {
-    if (latestVersion === "0.0.0")
-      return nextVersion(latestVersion, "current", "beta");
+    if (latestVersion === "0.0.0") return nextVersion(latestVersion, "current");
     const pre = semver.prerelease(asSemver(latestVersion));
     const choices = new Map();
     function add(label, increment, stage) {
