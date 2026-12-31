@@ -1,0 +1,6 @@
+{
+  "name": "Protect Alarm",
+  "zip_release": true,
+  "filename": "protect_alarm.zip",
+  "homeassistant": "2026.12.3"
+}

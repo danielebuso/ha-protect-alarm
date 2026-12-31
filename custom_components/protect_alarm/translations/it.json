@@ -1,0 +1,127 @@
+{
+  "title": "Protect Alarm",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Protect Alarm",
+        "description": "Scegli due profili dello stesso registratore e un PIN di 4–8 cifre per il disinserimento. Se lasci i comandi disattivati, puoi verificare stati e sensori in sola lettura. Il pannello segue solo questi due profili. Il PIN vale sul pannello unificato. Chi può comandare i profili originali conserva i relativi permessi.",
+        "data": {
+          "name": "Nome allarme",
+          "night": "Night",
+          "away": "Away",
+          "pin": "PIN",
+          "confirm": "Ripeti PIN",
+          "enabled": "Abilita i comandi sul pannello HA"
+        }
+      },
+      "reconfigure": {
+        "title": "Protect Alarm",
+        "description": "Lascia vuoti entrambi i campi PIN per conservare il codice attuale. Le modifiche azzerano la stima del ciclo in corso. Il pannello segue solo questi due profili. Il PIN vale sul pannello unificato. Chi può comandare i profili originali conserva i relativi permessi.",
+        "data": {
+          "name": "Nome allarme",
+          "night": "Night",
+          "away": "Away",
+          "pin": "PIN",
+          "confirm": "Ripeti PIN",
+          "enabled": "Abilita i comandi sul pannello HA",
+          "add_sensors": "Sensori rilevati da aggiungere (facoltativo)"
+        }
+      },
+      "sensors": {
+        "title": "Sensori e profili",
+        "description": "Abbina i sensori ai profili come in Protect. I contatti associati vengono verificati anche se nascosti. I rilevatori di movimento servono solo per la stima. Senza una zona personalizzata viene usata l’area HA. Chi può leggere il pannello vede anche i dati dei sensori nascosti.",
+        "data": {
+          "sensors": "Sensori, fino a 32",
+          "reviewed": "Ho verificato le associazioni e i contatti da controllare"
+        }
+      },
+      "summary": {
+        "title": "Verifica dei contatti",
+        "description": "Contatti controllati all’inserimento, inclusi quelli nascosti. Night • {night} · Away • {away}. Uno zero indica un profilo senza controllo preventivo delle aperture. I movimenti restano esclusi dal conteggio.",
+        "data": {
+          "allow_empty": "Accetto l’inserimento senza verifica delle aperture per i profili con zero contatti",
+          "edit": "Torna a modificare i sensori"
+        }
+      },
+      "repair": {
+        "title": "Verifica sensore",
+        "description": "{name} ({entity}) manca o ha cambiato categoria. Puoi rimuovere questa associazione o scegliere un sostituto. Per il nuovo sensore dovrai confermare i profili.",
+        "data": {
+          "decision": "Azione",
+          "replacement": "Nuovo sensore, solo in caso di sostituzione"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Registratore già configurato.",
+      "reconfigure_successful": "Configurazione aggiornata.",
+      "wrong_account": "Scegli lo stesso registratore.",
+      "no_profiles": "Servono due profili abilitati nell’integrazione UniFi Protect.",
+      "changed": "Un sensore o un profilo è cambiato durante la configurazione. Riapri la procedura e verifica le associazioni."
+    },
+    "error": {
+      "bad_pair": "Scegli due profili diversi dello stesso registratore.",
+      "bad_name": "Nome richiesto, fino a 70 caratteri.",
+      "invalid_pin": "Inserisci lo stesso PIN numerico di 4–8 cifre.",
+      "invalid_sensors": "Controlla tipo, duplicati e registratore. Sono ammessi fino a 32 contatti e rilevatori, nomi fino a 80 caratteri e zone fino a 60.",
+      "review": "Verifica i profili prima di abilitare i comandi.",
+      "wrong_recorder": "Seleziona i profili dello stesso registratore.",
+      "too_many": "Sono proposti i primi 32 sensori. Puoi sostituirli qui o scegliere gli altri da Riconfigura.",
+      "changed": "Un sensore o un profilo è cambiato durante la configurazione. Riapri la procedura e verifica le associazioni.",
+      "choose_replacement": "Scegli un sostituto valido oppure rimuovi il riferimento senza indicare un sostituto.",
+      "confirm_empty": "Conferma i profili senza contatti o torna a modificare le associazioni."
+    }
+  },
+  "services": {
+    "arm": {
+      "name": "Inserimento con conferma",
+      "description": "Verifica che aperture e avvisi di manomissione coincidano con quelli confermati.",
+      "fields": {
+        "profile": {
+          "name": "Profilo"
+        },
+        "generation": {
+          "name": "Versione dello stato"
+        },
+        "opened": {
+          "name": "Contatti aperti confermati"
+        },
+        "tampered": {
+          "name": "Manomissioni confermate"
+        },
+        "tamper_unknown": {
+          "name": "Antimanomissione indisponibile confermata"
+        },
+        "reviewed_at": {
+          "name": "Inizio verifica in secondi Unix"
+        }
+      }
+    },
+    "disarm": {
+      "name": "Disinserimento con conferma",
+      "description": "Controlla il profilo attivo, lo stato e il PIN prima di disinserire.",
+      "fields": {
+        "profile": {
+          "name": "Profilo"
+        },
+        "generation": {
+          "name": "Versione dello stato"
+        },
+        "code": {
+          "name": "PIN"
+        },
+        "reviewed_at": {
+          "name": "Inizio verifica in secondi Unix"
+        }
+      }
+    }
+  },
+  "selector": {
+    "decision": {
+      "options": {
+        "replace": "Sostituisci",
+        "remove": "Rimuovi"
+      }
+    }
+  }
+}

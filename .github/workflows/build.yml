@@ -1,0 +1,118 @@
+name: Build and validate
+on:
+  workflow_call:
+    inputs:
+      increment:
+        type: string
+      channel:
+        type: string
+        default: stable
+    outputs:
+      version:
+        value: ${{ jobs.test.outputs.version }}
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    outputs:
+      version: ${{ steps.package.outputs.version }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.14"
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - run: npm ci --ignore-scripts
+      - name: Select the version for both ZIPs
+        env:
+          INCREMENT: ${{ inputs.increment }}
+          CHANNEL: ${{ inputs.channel }}
+        run: |
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            git merge-base --is-ancestor HEAD origin/main
+            version="$GITHUB_REF_NAME"
+          else
+            # The first build has no published tag to increment.
+            if [[ -z "$INCREMENT" ]]; then
+              if git tag --merged HEAD --list '[0-9]*' | grep -Ex '[0-9]+\.[0-9]+\.[0-9]+((b|rc)[1-9][0-9]*)?' >/dev/null; then
+                INCREMENT=patch
+                CHANNEL=stable
+              else
+                INCREMENT=current
+                CHANNEL=beta
+              fi
+            fi
+            case "$INCREMENT" in
+              patch|minor|major|current) ;;
+              *) exit 1 ;;
+            esac
+            case "$CHANNEL" in
+              stable) args=() ;;
+              beta|rc) args=("--preRelease=$CHANNEL") ;;
+              *) exit 1 ;;
+            esac
+            version=$(npm run --silent release -- "$INCREMENT" "${args[@]}" --release-version --no-git --no-hooks)
+          fi
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+((b|rc)[0-9]+)?$ ]] || exit 1
+          echo "PROTECT_ALARM_VERSION=$version" >> "$GITHUB_ENV"
+      - run: python -m pip install -r dev/requirements.txt
+      - run: ruff check custom_components dev tests
+      - run: ruff format --check custom_components dev tests
+      - run: npm run lint
+      - run: npm run build
+      - run: npx playwright-core install --with-deps chromium
+      - run: npm test
+      - name: Test Home Assistant and the installed ZIP on loopback
+        run: |
+          npm run coverage
+          python -m coverage report --format=markdown >> "$GITHUB_STEP_SUMMARY"
+      - name: Verify both archives and write the coverage badge
+        id: package
+        run: |
+          python dev/package.py --verify
+          git diff --exit-code -- custom_components
+          python dev/coverage_badge.py
+          version=$(python -c 'from dev.package import version; print(version())')
+          if [[ -f "docs/releases/$version.md" ]]; then cp "docs/releases/$version.md" dist/notes.md; fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "Tested version: $version (Marketplace and manual ZIPs)" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: ha-protect-alarm
+          path: dist/
+          if-no-files-found: error
+  hassfest:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: ha-protect-alarm
+          path: dist
+      - name: Validate the packaged manifest
+        run: unzip -p dist/protect_alarm.zip manifest.json > custom_components/protect_alarm/manifest.json
+      - uses: home-assistant/actions/hassfest@9e9565e68f5a70d874202871f4c4064d23814235 # master
+  marketplace:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: hacs/action@1ebf01c408f29afcb6406bd431bc98fd8cbb15aa # main
+        with:
+          category: integration
+          comment: false

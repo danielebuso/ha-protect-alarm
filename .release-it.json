@@ -1,0 +1,23 @@
+{
+  "npm": false,
+  "github": false,
+  "gitlab": false,
+  "git": {
+    "requireBranch": "main",
+    "requireCleanWorkingDir": true,
+    "requireUpstream": true,
+    "commit": false,
+    "push": false,
+    "tagName": "${protectAlarmVersion}",
+    "tagAnnotation": "Protect Alarm ${protectAlarmVersion}",
+    "tagMatch": "[0-9]*"
+  },
+  "plugins": {
+    "./dev/release.mjs": {}
+  },
+  "hooks": {
+    "before:init": "git fetch origin --tags",
+    "after:bump": "PROTECT_ALARM_VERSION=${protectAlarmVersion} npm run check",
+    "before:git:release": "test \"$(git rev-parse HEAD)\" = \"$(git ls-remote --exit-code origin refs/heads/main | cut -f1)\""
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "ha-protect-alarm",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "format": "prettier --write custom_components/protect_alarm/*.js tests/*.cjs dev/*.mjs tests/*.mjs",
+    "lint": "prettier --check custom_components/protect_alarm/*.js tests/*.cjs dev/*.mjs tests/*.mjs",
+    "build": "python3 dev/package.py",
+    "test": "node --test tests/*.test.mjs && node tests/card.cjs && node --test tests/regression.cjs",
+    "test:integration": "python3 tests/installation.py",
+    "coverage": "python3 -m coverage erase && PYTHONPATH=. python3 -m coverage run --parallel-mode tests/lab.py && PYTHONPATH=. python3 -m coverage run --parallel-mode tests/history_lab.py && python3 -m coverage run --parallel-mode tests/test_regressioni.py && python3 -m coverage run --parallel-mode tests/installation.py --package && python3 -m coverage combine && python3 -m coverage report",
+    "check": "ruff check custom_components dev tests && ruff format --check custom_components dev tests && npm run lint && npm run build && npm test && npm run coverage && python3 -m dev.package --verify && python3 dev/coverage_badge.py",
+    "version:current": "release-it --no-increment --release-version --no-git --no-hooks",
+    "release": "release-it",
+    "release:preview": "release-it --dry-run --no-git.push --no-git.requireUpstream"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.0",
+    "prettier": "3.10.3",
+    "release-it": "21.3.0",
+    "semver": "7.8.6"
+  },
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+  }
+}

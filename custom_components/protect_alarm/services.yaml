@@ -1,0 +1,62 @@
+arm:
+  target:
+    entity:
+      integration: protect_alarm
+      domain: alarm_control_panel
+  fields:
+    profile:
+      required: true
+      selector:
+        select:
+          options:
+            - Night
+            - Away
+    generation:
+      required: true
+      selector:
+        text:
+    opened:
+      required: true
+      selector:
+        entity:
+          domain: binary_sensor
+          multiple: true
+    tampered:
+      selector:
+        entity:
+          domain: binary_sensor
+          multiple: true
+    tamper_unknown:
+      selector:
+        entity:
+          domain: binary_sensor
+          multiple: true
+    reviewed_at:
+      selector:
+        text:
+
+disarm:
+  target:
+    entity:
+      integration: protect_alarm
+      domain: alarm_control_panel
+  fields:
+    profile:
+      required: true
+      selector:
+        select:
+          options:
+            - Night
+            - Away
+    generation:
+      required: true
+      selector:
+        text:
+    code:
+      required: true
+      selector:
+        text:
+          type: password
+    reviewed_at:
+      selector:
+        text:

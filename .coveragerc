@@ -1,0 +1,12 @@
+[run]
+branch = True
+include = */custom_components/protect_alarm/*.py
+
+[paths]
+source =
+    custom_components/protect_alarm
+    */custom_components/protect_alarm
+
+[report]
+fail_under = 80
+show_missing = True

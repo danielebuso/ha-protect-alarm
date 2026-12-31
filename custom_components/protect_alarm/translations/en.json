@@ -1,0 +1,127 @@
+{
+  "title": "Protect Alarm",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Protect Alarm",
+        "description": "Choose two profiles on the same recorder and a 4–8 digit PIN for disarming. Leave control off to monitor the system in read-only mode. Only these two profiles are monitored. The PIN applies to this panel. Access to the original profiles remains unchanged.",
+        "data": {
+          "name": "Alarm name",
+          "night": "Night",
+          "away": "Away",
+          "pin": "PIN",
+          "confirm": "Repeat PIN",
+          "enabled": "Enable commands on the HA panel"
+        }
+      },
+      "reconfigure": {
+        "title": "Protect Alarm",
+        "description": "Leave both PIN fields empty to keep your current code. Changes reset the current estimate. Only these two profiles are monitored. The PIN applies to this panel. Access to the original profiles remains unchanged.",
+        "data": {
+          "name": "Alarm name",
+          "night": "Night",
+          "away": "Away",
+          "pin": "PIN",
+          "confirm": "Repeat PIN",
+          "enabled": "Enable commands on the HA panel",
+          "add_sensors": "Detected sensors to add (optional)"
+        }
+      },
+      "sensors": {
+        "title": "Sensors and profiles",
+        "description": "Match each sensor to its Protect profiles. Linked contacts are checked even when hidden. Motion sensors only affect estimates. Leave the zone blank to use its HA area. Anyone able to read the panel can also read hidden sensors.",
+        "data": {
+          "sensors": "Sensors, up to 32",
+          "reviewed": "I reviewed my assignments and contact checks"
+        }
+      },
+      "summary": {
+        "title": "Contact checks",
+        "description": "Contacts checked when arming, including hidden contacts. Night • {night} · Away • {away}. Zero means no opening checks for that profile. Motion detectors are excluded.",
+        "data": {
+          "allow_empty": "Allow arming without checking openings for profiles with zero contacts",
+          "edit": "Edit sensor assignments"
+        }
+      },
+      "repair": {
+        "title": "Check sensor",
+        "description": "{name} ({entity}) is missing or changed type. Remove the assignment or choose a replacement. Assign the new sensor to its profiles explicitly.",
+        "data": {
+          "decision": "Action",
+          "replacement": "New sensor, for replacement only"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Recorder already configured.",
+      "reconfigure_successful": "Configuration updated.",
+      "wrong_account": "Select the same recorder.",
+      "no_profiles": "Two enabled profiles are required in UniFi Protect.",
+      "changed": "A sensor or profile changed while configuring. Restart setup and check the assignments."
+    },
+    "error": {
+      "bad_pair": "Choose two distinct profiles on a single recorder.",
+      "bad_name": "Enter a name of up to 70 characters.",
+      "invalid_pin": "Enter the same 4–8 digit PIN twice.",
+      "invalid_sensors": "Check sensor type, duplicates and recorder. Up to 32 contacts and motion sensors, names up to 80 characters and areas up to 60.",
+      "review": "Review profiles before enabling commands.",
+      "wrong_recorder": "Select profiles on the same recorder.",
+      "too_many": "Only the first 32 sensors are suggested. Replace them here or select others in Reconfigure.",
+      "changed": "A sensor or profile changed while configuring. Restart setup and check the assignments.",
+      "choose_replacement": "Choose a valid replacement or remove the reference without specifying another sensor.",
+      "confirm_empty": "Acknowledge profiles with no contacts or edit your assignments."
+    }
+  },
+  "services": {
+    "arm": {
+      "name": "Arm with review",
+      "description": "Checks that all confirmed open contacts and tamper warnings still match.",
+      "fields": {
+        "profile": {
+          "name": "Profile"
+        },
+        "generation": {
+          "name": "Panel state generation"
+        },
+        "opened": {
+          "name": "Confirmed open contacts"
+        },
+        "tampered": {
+          "name": "Acknowledged tampering"
+        },
+        "tamper_unknown": {
+          "name": "Acknowledged unavailable tamper sensors"
+        },
+        "reviewed_at": {
+          "name": "Review start in Unix seconds"
+        }
+      }
+    },
+    "disarm": {
+      "name": "Disarm with review",
+      "description": "Checks the active profile, current panel state and PIN before disarming.",
+      "fields": {
+        "profile": {
+          "name": "Profile"
+        },
+        "generation": {
+          "name": "Panel state generation"
+        },
+        "code": {
+          "name": "PIN"
+        },
+        "reviewed_at": {
+          "name": "Review start in Unix seconds"
+        }
+      }
+    }
+  },
+  "selector": {
+    "decision": {
+      "options": {
+        "replace": "Replace",
+        "remove": "Remove"
+      }
+    }
+  }
+}
