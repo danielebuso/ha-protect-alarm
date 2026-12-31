@@ -28,6 +28,8 @@ The manifest stays at `0.0.0`. Set `PROTECT_ALARM_VERSION=0.2.0b1` before runnin
 
 ## Add a language
 
+Edit the English setup labels in `strings.json`. Run `python dev/languages.py` to expand shared keys into `translations/en.json` before packaging.
+
 1. Copy `custom_components/protect_alarm/ui/en.json` to the same folder using a language code such as `es.json`. Translate the values for the card, editor and sensor fields. Keep all keys, placeholders and spaces around fragments.
 2. Copy `translations/en.json` inside the component to `translations/es.json` for Home Assistant’s native forms and services. Keep `strings.json` as the English source.
 3. Run `python dev/languages.py` and commit the updated card with both dictionaries. The build checks the embedded translations against the files. The card follows the user’s HA language, while sensor setup uses the server language. Both fall back to English.

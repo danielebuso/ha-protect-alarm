@@ -18,12 +18,12 @@
         "title": "Protect Alarm",
         "description": "Leave both PIN fields empty to keep your current code. Changes reset the current estimate. Only these two profiles are monitored. The PIN applies to this panel. Access to the original profiles remains unchanged.",
         "data": {
-          "name": "Alarm name",
-          "night": "Night",
-          "away": "Away",
-          "pin": "PIN",
-          "confirm": "Repeat PIN",
-          "enabled": "Enable commands on the HA panel",
+          "name": "[%key:component::protect_alarm::config::step::user::data::name%]",
+          "night": "[%key:component::protect_alarm::config::step::user::data::night%]",
+          "away": "[%key:component::protect_alarm::config::step::user::data::away%]",
+          "pin": "[%key:component::protect_alarm::config::step::user::data::pin%]",
+          "confirm": "[%key:component::protect_alarm::config::step::user::data::confirm%]",
+          "enabled": "[%key:component::protect_alarm::config::step::user::data::enabled%]",
           "add_sensors": "Detected sensors to add (optional)"
         }
       },
@@ -67,7 +67,7 @@
       "review": "Review profiles before enabling commands.",
       "wrong_recorder": "Select profiles on the same recorder.",
       "too_many": "Only the first 32 sensors are suggested. Replace them here or select others in Reconfigure.",
-      "changed": "A sensor or profile changed while configuring. Restart setup and check the assignments.",
+      "changed": "[%key:component::protect_alarm::config::abort::changed%]",
       "choose_replacement": "Choose a valid replacement or remove the reference without specifying another sensor.",
       "confirm_empty": "Acknowledge profiles with no contacts or edit your assignments."
     }

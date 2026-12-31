@@ -23,6 +23,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers import area_registry as ar
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
+from homeassistant.helpers.translation import async_get_translations
 
 DOMAIN = "protect_alarm"
 
@@ -176,6 +177,21 @@ async def websocket(hass, session, base, entity, catalog, *, active_test=None):
             )
 
 
+async def check_labels(hass):
+    for language, name in (("en", "Alarm name"), ("it", "Nome allarme")):
+        labels = await async_get_translations(hass, language, "config", {DOMAIN})
+        prefix = f"component.{DOMAIN}.config"
+        assert labels[f"{prefix}.step.reconfigure.data.name"] == name
+        for field in ("name", "night", "away", "pin", "confirm", "enabled"):
+            assert (
+                labels[f"{prefix}.step.reconfigure.data.{field}"]
+                == labels[f"{prefix}.step.user.data.{field}"]
+            )
+        assert labels[f"{prefix}.error.changed"] == labels[f"{prefix}.abort.changed"]
+        assert not any("[%key:" in text for text in labels.values())
+    print("English and Italian HA configuration labels OK")
+
+
 async def run(hass, port, catalog):
     loader.async_setup(hass)
     hass.config.skip_pip = True
@@ -224,6 +240,7 @@ async def run(hass, port, catalog):
     entry = res["result"]
     await hass.async_block_till_done()
     assert entry.state == ce.ConfigEntryState.LOADED, entry.state
+    await check_labels(hass)
     entity = er.async_get(hass).async_get_entity_id(
         "alarm_control_panel", DOMAIN, entry.entry_id
     )
