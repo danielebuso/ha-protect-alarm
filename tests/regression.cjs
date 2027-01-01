@@ -60,6 +60,65 @@ const tap = (page, action) =>
     .locator('[data-action="' + action + '"]')
     .first()
     .click({ timeout: 2500 });
+test("A missing contact cannot appear as a successful review", async (t) => {
+  const sample = structuredClone(states.off);
+  sample[1].checks.Night.open = [sample[1].rows.length];
+  const p = await view(t, sample);
+  await tap(p, "Night");
+  assert.equal(await p.locator(".summary, [data-action=accept]").count(), 0);
+  assert.match(
+    await p.locator("dialog").innerText(),
+    /Sensori da riconfigurare/,
+  );
+});
+
+test("Only a clean non-empty review gets a check mark", async (t) => {
+  const empty = structuredClone(states.off);
+  empty[1].checks.Night.total = 0;
+  for (const sample of [
+    empty,
+    states.tamper,
+    states.noTamperData,
+    states.open,
+    states.unknown,
+  ]) {
+    const p = await view(t, sample);
+    await tap(p, "Night");
+    assert.equal(await p.locator(".summary").count(), 0);
+    if (sample === states.unknown) {
+      assert.equal(await p.locator("[data-action=accept]").count(), 0);
+      assert.match(
+        await p.locator("dialog").innerText(),
+        /Inserimento bloccato/,
+      );
+    } else {
+      assert.equal(
+        await p.locator("[data-action=accept]").innerText(),
+        "Inserisci comunque",
+      );
+    }
+    await tap(p, "cancel");
+    assert.equal(await p.evaluate(() => calls), 0);
+  }
+});
+
+test("The compact keypad keeps digits masked and requires explicit confirmation", async (t) => {
+  const p = await view(t, states.away);
+  await tap(p, "Disarm");
+  const submit = p.locator(".submit");
+  for (let n = 1; n <= 9; n++) {
+    await tap(p, "7");
+    assert.equal(await submit.isEnabled(), n >= 4);
+    assert.equal(await p.locator(".dots .filled").count(), Math.min(n, 8));
+  }
+  assert.doesNotMatch(await p.locator("dialog").innerText(), /777|Night|Away/);
+  await tap(p, "cancel");
+  await tap(p, "Disarm");
+  assert(await submit.isDisabled());
+  assert(await p.locator(".dots").isHidden());
+  assert.equal(await p.evaluate(() => calls), 0);
+});
+
 test("Disconnect invalidates an open confirmation", async (t) => {
   const p = await view(t, states.off);
   await tap(p, "Night");

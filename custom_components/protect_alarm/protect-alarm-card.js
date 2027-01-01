@@ -79,12 +79,12 @@
       "none": "None",
       "armingNotObserved": "Arming not observed.",
       "estimateHelp": "Based on the state at arming. Check Protect for bypasses.",
-      "disarmPrefix": "Disarm ",
       "readOnlyKeypad": "Read only. Enable control in the HA integration to use the keypad.",
       "clear": "Clear",
       "backspace": "Backspace",
       "enterPin": "Enter PIN",
-      "askArm": "Arm ",
+      "askArm": "Arm {profile}?",
+      "armingTitle": "Arming {profile}",
       "contactsChanged": "Contacts changed. Review before confirming.",
       "reviewSensorConfiguration": "Review sensor configuration",
       "tamperingDetected": "Tampering detected",
@@ -93,11 +93,13 @@
       "openContact": "open contact",
       "openContacts": "open contacts",
       "mayRefuse": "Protect may refuse to arm.",
-      "allClosed": "All contacts linked to this profile are closed.",
+      "closedContact": "1 contact closed",
+      "closedContacts": "{n} contacts closed",
+      "blockedContact": "Arming blocked. Check the sensor and try again.",
       "noContactChecks": "No contact checks configured for this profile.",
       "cancel": "Cancel",
       "armAnyway": "Arm anyway",
-      "armPrefix": "Arm ",
+      "arm": "Arm",
       "close": "Close",
       "Digits": " digits",
       "unconfirmedWait": "Unconfirmed · wait ",
@@ -187,12 +189,12 @@
       "none": "Nessuna",
       "armingNotObserved": "Inserimento non osservato.",
       "estimateHelp": "La stima si basa sullo stato all’inserimento. Verifica eventuali esclusioni in Protect.",
-      "disarmPrefix": "Disinserisci ",
       "readOnlyKeypad": "Sola lettura. Abilita i comandi nell’integrazione HA per usare il tastierino.",
       "clear": "Cancella tutto",
       "backspace": "Cancella ultima cifra",
       "enterPin": "Inserisci il PIN",
-      "askArm": "Inserire ",
+      "askArm": "Inserire {profile}?",
+      "armingTitle": "Inserimento {profile}",
       "contactsChanged": "I contatti sono cambiati. Ricontrolla prima di confermare.",
       "reviewSensorConfiguration": "Sensori da riconfigurare",
       "tamperingDetected": "Manomissione rilevata",
@@ -201,11 +203,13 @@
       "openContact": "contatto aperto",
       "openContacts": "contatti aperti",
       "mayRefuse": "Protect potrebbe rifiutare l’inserimento.",
-      "allClosed": "Tutti i contatti configurati per questo profilo sono chiusi.",
+      "closedContact": "1 contatto chiuso",
+      "closedContacts": "{n} contatti chiusi",
+      "blockedContact": "Inserimento bloccato. Controlla il sensore e riprova.",
       "noContactChecks": "Nessun contatto da verificare configurato per questo profilo.",
       "cancel": "Annulla",
       "armAnyway": "Inserisci comunque",
-      "armPrefix": "Inserisci ",
+      "arm": "Inserisci",
       "close": "Chiudi",
       "Digits": " cifre",
       "unconfirmedWait": "Esito incerto · attendi ",
@@ -271,7 +275,11 @@ strong{font-weight:550}
 .actions button,.submit{flex:1;min-height:48px;color:var(--pa-on);font-size:15px;font-weight:600;background:var(--tone);padding:4px 11px}
 .actions .arm{color:var(--tone);background:color-mix(in srgb,var(--tone) 13%,var(--pa-bg))}
 .actions .cancel{background:var(--pa-soft);color:var(--primary-text-color)}
-.actions .short{flex:auto;font-size:14px}
+dialog .actions{margin-top:20px;gap:10px}
+dialog .actions button,.submit{border-radius:28px;min-height:50px;font-size:16px}
+dialog .actions .cancel{flex:.75}
+dialog .actions .wide{flex:auto}
+dialog .actions .only{flex:1}
 .status{color:var(--pa-muted);margin-top:12px;line-height:1.35}
 .status:empty{display:none}
 .header{margin:16px 5px 9px;justify-content:space-between}
@@ -301,17 +309,28 @@ dialog p{margin:12px 0;color:var(--pa-muted);line-height:1.5}
 .info>span{color:var(--pa-muted)}
 .info strong{text-align:right}
 .warn{display:flex;color:var(--pa-amber);font-size:15px;font-weight:600;align-items:center;gap:7px;margin:6px 0}
-.keypad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-.keypad button{background:var(--pa-soft);font-size:23px;min-height:52px}
-.keypad .fn{font-size:18px;background:transparent;color:var(--pa-muted)}
-.dots{display:flex;gap:12px;justify-content:center;align-items:center;height:32px;margin:2px 0 13px}
-.dots i{width:12px;height:12px;border:1.5px solid var(--pa-muted);border-radius:100%}
+.review{display:flex;align-items:center;gap:13px;margin:5px 0 12px}
+.review h3{font-size:22px;overflow-wrap:anywhere}
+.review .orb{--fg:var(--tone);height:45px;width:45px}
+.review .orb ha-icon{--mdc-icon-size:24px}
+.summary{display:flex;align-items:center;gap:6px;color:light-dark(#196644,#82dfae);font-size:15px;font-weight:500;margin-top:3px}
+.summary ha-icon{--mdc-icon-size:18px}
+.pinTitle{position:relative;display:grid;place-items:center;min-height:52px;padding:0 40px;margin-bottom:12px}
+.pinTitle h3{font-size:20px;text-align:center;overflow-wrap:anywhere}
+.pinTitle button{position:absolute;inset-inline-end:-5px}
+.keypad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.keypad button{background:var(--pa-soft);font-size:28px;min-height:64px;border-radius:18px;font-weight:500;font-variant-numeric:tabular-nums}
+.keypad .fn{font-size:22px;background:transparent;color:var(--pa-muted)}
+.keypad .fn ha-icon{--mdc-icon-size:25px}
+.dots:not([hidden]){display:flex;gap:clamp(6px,3vw,12px);justify-content:center;align-items:center}
+.dots i{width:13px;height:13px;border:2px solid var(--pa-muted);border-radius:100%}
 .dots .filled{background:var(--tone);border-color:var(--tone)}
-.pinlabel{text-align:center;color:var(--pa-muted);font-size:14px}
-.submit{margin-top:14px;width:100%}
+.submit{margin-top:14px;width:100%;min-height:54px}
+.submit:disabled{background:var(--pa-soft);color:var(--pa-muted);opacity:1}
 @container(max-width:350px){.hero .big{width:43px;height:43px}.hero .big ha-icon{--mdc-icon-size:26px}.control{padding:13px}.hero h2{font-size:20px}.hero .critical{font-size:16px}.zone{margin-inline:11px}.item{gap:9px;font-size:13px}.item small{font-size:12px}}
 @media(max-width:600px){dialog{position:fixed;inset:auto 0 0 0;margin:0 auto;width:100%;max-width:100%;border-radius:26px 26px 0 0;padding:10px 18px calc(18px + env(safe-area-inset-bottom,0px))}dialog::before{content:"";display:block;width:40px;height:4px;background:color-mix(in srgb,var(--pa-muted) 50%,transparent);margin:0 auto 6px;border-radius:6px}}
-@media(max-height:535px){.keypad button{min-height:44px}.keypad{gap:5px}.dots{height:20px;margin-bottom:6px}.modalTitle{margin-bottom:3px}}
+@media(max-width:390px){dialog .actions:has(.wide){flex-direction:column-reverse;align-items:stretch}.keypad{gap:8px}}
+@media(max-height:535px){.keypad button{min-height:clamp(44px,12dvh,60px);font-size:24px}.keypad{gap:5px}.pinTitle{min-height:44px;margin-bottom:4px}.submit{min-height:44px;margin-top:6px}.modalTitle{margin-bottom:3px}}
 `;
   class AlarmCard extends HTMLElement {
     static getConfigElement() {
@@ -789,8 +808,22 @@ dialog p{margin:12px 0;color:var(--pa-muted);line-height:1.5}
     review(profile) {
       const rows = this.data.rows;
       const check = this.data.checks?.[profile];
-      const pick = (key) =>
-        (check?.[key] || []).map((i) => rows[i]).filter(Boolean);
+      // Missing indices must not produce an all-clear summary.
+      let incomplete =
+        !Number.isInteger(check?.total) ||
+        check.total < 0 ||
+        check.total > rows.length;
+      const pick = (key) => {
+        const indices = check?.[key];
+        if (
+          !Array.isArray(indices) ||
+          indices.some((i) => !Number.isInteger(i) || !rows[i])
+        ) {
+          incomplete = true;
+          return [];
+        }
+        return indices.map((i) => rows[i]);
+      };
       const open = pick("open"),
         unknown = pick("unknown"),
         invalid = pick("invalid");
@@ -817,7 +850,8 @@ dialog p{margin:12px 0;color:var(--pa-muted);line-height:1.5}
         tamper,
         unavailable,
         signature,
-        blocked: !check || unknown.length > 0 || invalid.length > 0,
+        incomplete,
+        blocked: incomplete || unknown.length > 0 || invalid.length > 0,
       };
     }
     open(action, changed = false) {
@@ -828,7 +862,9 @@ dialog p{margin:12px 0;color:var(--pa-muted);line-height:1.5}
         T = (key) => this.t(key);
       const info = (key, value) =>
         `<div class="info"><span>${escapeText(key)}</span><strong>${escapeText(value)}</strong></div>`;
-      let title = "",
+      const dismiss = button("cancel", icon("close"), "iconbtn", T("close"));
+      let header = "",
+        title = "",
         body = "",
         tone = "inherit";
       if (action === "history") {
@@ -885,7 +921,7 @@ dialog p{margin:12px 0;color:var(--pa-muted);line-height:1.5}
             (!d.estimate_known ? T("armingNotObserved") : T("estimateHelp")) +
             "</p>";
       } else if (action === "Disarm") {
-        title = T("disarmPrefix") + d.active;
+        title = T("disarm");
         if (!d.enabled) {
           body = "<p>" + T("readOnlyKeypad") + "</p>";
         } else {
@@ -911,12 +947,20 @@ dialog p{margin:12px 0;color:var(--pa-muted);line-height:1.5}
                   : button(k, k),
             )
             .join("");
-          body = `<div class="pinlabel">${T("enterPin")}</div><div class="dots" role="status"></div><div class="keypad">${keys}</div>${button("submit", icon("lock-open-outline") + T("disarm"), "submit")}`;
+          tone = "var(--pa-blue)";
+          header = `<div class="pinTitle"><h3 id="modal-heading">${T("enterPin")}</h3><div class="dots" role="status" hidden></div>${dismiss}</div>`;
+          body = `<div class="keypad">${keys}</div>${button("submit", icon("lock-open-outline") + T("disarm"), "submit")}`;
         }
       } else if (["Night", "Away"].includes(action)) {
-        title = T("askArm") + action + "?";
         tone = "var(--pa-" + action.toLowerCase() + ")";
         const r = this.review(action);
+        title = T(r.blocked ? "armingTitle" : "askArm").replace(
+          "{profile}",
+          action,
+        );
+        const symbol =
+          action === "Night" ? "moon-waning-crescent" : "home-export-outline";
+        let summary = "";
         this.signature = r.signature;
         if (changed) body += "<p role='alert'>" + T("contactsChanged") + "</p>";
         const warn = (items, label) =>
@@ -924,32 +968,42 @@ dialog p{margin:12px 0;color:var(--pa-muted);line-height:1.5}
             ? `<div class="warn">${icon("alert-outline")}${label}</div>` +
               items.map((item) => info(item.name, item.zone)).join("")
             : "";
-        body += warn(r.invalid, T("reviewSensorConfiguration"));
+        if (r.incomplete)
+          body += `<div class="warn">${icon("alert-outline")}${T("reviewSensorConfiguration")}</div>`;
+        else body += warn(r.invalid, T("reviewSensorConfiguration"));
         body += warn(r.tamper, T("tamperingDetected"));
         body += warn(r.unavailable, T("tamperSensorUnavailable"));
         const warning =
-          r.open.length || r.tamper.length || r.unavailable.length;
+          r.open.length || r.tamper.length || r.unavailable.length || !r.total;
         if (r.unknown.length)
           body +=
             `<div class="warn">${icon("wifi-off")}${T("unavailableContacts")}</div>` +
-            r.unknown.map((item) => info(item.name, item.zone)).join("");
+            r.unknown.map((item) => info(item.name, item.zone)).join("") +
+            `<p>${T("blockedContact")}</p>`;
         if (r.open.length) {
           body +=
             `<div class="warn">${icon("alert-outline")}${r.open.length} ${r.open.length === 1 ? T("openContact") : T("openContacts")}</div>` +
             r.open.map((item) => info(item.name, item.zone)).join("") +
-            "<p>" +
-            T("mayRefuse") +
-            "</p>";
+            (r.blocked ? "" : `<p>${T("mayRefuse")}</p>`);
+        } else if (!r.blocked && !r.total) {
+          body += `<div class="warn">${icon("alert-outline")}${T("noContactChecks")}</div>`;
         } else if (!r.blocked && !warning) {
-          body +=
-            "<p>" + (r.total ? T("allClosed") : T("noContactChecks")) + "</p>";
+          const label = T(
+            r.total === 1 ? "closedContact" : "closedContacts",
+          ).replace("{n}", String(r.total));
+          summary = `<div class="summary">${icon("check-circle-outline")}${escapeText(label)}</div>`;
         }
+        header = `<div class="review"><span class="orb">${icon(symbol)}</span><div><h3 id="modal-heading">${escapeText(title)}</h3>${summary}</div></div>`;
         if (!d.enabled) body += "<p>" + T("readOnlyStatus") + "</p>";
         if (d.enabled && !r.blocked)
-          body += `<div class="actions">${button("cancel", T("cancel"), "cancel short")}${button("accept", warning ? T("armAnyway") : T("armPrefix") + action, "short")}</div>`;
+          body += `<div class="actions">${button("cancel", T("cancel"), "cancel")}${button("accept", warning ? T("armAnyway") : T("arm"), warning ? "wide" : "")}</div>`;
+        else
+          body += `<div class="actions">${button("cancel", T("close"), "cancel only")}</div>`;
       } else return;
       this.sheet.style.setProperty("--tone", tone);
-      this.sheet.innerHTML = `<div class="modalTitle"><h3 id="modal-heading">${escapeText(title)}</h3>${button("cancel", icon("close"), "iconbtn", T("close"))}</div>${body}`;
+      if (!header)
+        header = `<div class="modalTitle"><h3 id="modal-heading">${escapeText(title)}</h3>${dismiss}</div>`;
+      this.sheet.innerHTML = header + body;
       if (!this.sheet.open) this.sheet.showModal();
       if (action === "Disarm" && d.enabled) this.drawPin();
       clearTimeout(this.timeout);
@@ -959,6 +1013,8 @@ dialog p{margin:12px 0;color:var(--pa-muted);line-height:1.5}
     drawPin() {
       const n = this.#pin.length;
       const dots = this.sheet.querySelector(".dots");
+      this.sheet.querySelector("#modal-heading").hidden = n > 0;
+      dots.hidden = n === 0;
       dots.innerHTML =
         '<i class="filled"></i>'.repeat(n) +
         "<i></i>".repeat(Math.max(0, 4 - n));

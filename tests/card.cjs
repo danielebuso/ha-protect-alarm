@@ -190,11 +190,35 @@ async function main() {
         if (width === 390) await shot(dark ? "Sensori" : "Sensori-chiaro");
         await tap("Disarm");
         assert.equal(await page.locator("dialog[open]").count(), 1);
+        const dialog = page.locator("dialog[open]");
+        assert.doesNotMatch(await dialog.innerText(), /Night|Away/);
+        assert.equal(
+          await dialog.locator("h3").innerText(),
+          "Inserisci il PIN",
+        );
+        assert.equal(
+          await dialog
+            .locator(".keypad button")
+            .first()
+            .evaluate((b) => b.offsetHeight),
+          64,
+        );
+        assert(
+          await dialog.evaluate(
+            (el) =>
+              el.scrollWidth <= el.clientWidth &&
+              el.scrollHeight <= el.clientHeight,
+          ),
+        );
         if (width === 390 && dark) await shot("Tastierino");
         await tap("1");
         await tap("2");
+        assert(await dialog.locator("h3").isHidden());
+        assert(await dialog.locator(".submit").isDisabled());
         await tap("erase");
+        assert.equal(await dialog.locator(".dots .filled").count(), 1);
         await tap("clear");
+        assert(await dialog.locator("h3").isVisible());
         await tap("cancel");
         await tap("sensor-4");
         await see("Abilitazione stimata");
@@ -229,9 +253,25 @@ async function main() {
     await see("2 contatti aperti");
     await shot("Aperture");
     await tap("cancel");
+    const closed = structuredClone(warnings);
+    closed.checks.Night.open = [];
+    closed.rows.forEach((row) => (row.state = "off"));
+    await apply("off", closed);
+    await tap("Night");
+    assert.equal(
+      await page.locator(".summary").textContent(),
+      "3 contatti chiusi",
+    );
+    await shot("Sintesi");
+    await tap("cancel");
     await apply("off");
     await tap("Night");
+    assert.equal(
+      await page.locator(".summary").textContent(),
+      "1 contatto chiuso",
+    );
     await apply("open");
+    assert.equal(await page.locator(".summary").count(), 0);
     await see("Ricontrolla");
     await see("Protect potrebbe rifiutare");
     await tap("accept");
@@ -323,6 +363,14 @@ async function main() {
     await apply("off", { ...warnings, rows: english(warnings.rows) });
     await tap("Night");
     await shot("open-en");
+    await tap("cancel");
+    await apply("off", { ...closed, rows: english(closed.rows) });
+    await tap("Night");
+    assert.equal(
+      await page.locator(".summary").textContent(),
+      "3 contacts closed",
+    );
+    await shot("summary-en");
     await tap("cancel");
     assert.equal(await count(), 2);
     assert.deepEqual(errors, []);
